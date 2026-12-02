@@ -25,7 +25,6 @@ A・B・C の LLM は検索の中で順に起動・解放し、回答生成の L
 | ファイル | 中身 |
 |---|---|
 | `inference/rag_pipeline.ipynb` | 提出に使った検索・推論（配布の標準コードに上の流れを加えたもの） |
-| `training/1_base_jsquad/make_data_jsquad.ipynb` | 1 段目の学習データ（JSQuAD）を作る |
 | `training/1_base_jsquad/train_base_jsquad.ipynb` | 1 段目の学習：JSQuAD で回答の形を学習（B と回答モデルの出発点） |
 | `training/2_A/train_A_first_subquestion.ipynb` | A の学習 |
 | `training/3_B/train_B_bridge_reader.ipynb` | B の学習 |
@@ -39,7 +38,7 @@ A・B・C の LLM は検索の中で順に起動・解放し、回答生成の L
 
 | モデル | 出発点 | 学習データ | 行数 | エポック | 学習率 | 最大長 |
 |---|---|---|---|---|---|---|
-| 1 段目（`base_jsquad`） | Qwen3.5-0.8B | JSQuAD（正解の段落＋ほかの段落 4 件） | 950 | 2 | 1e-4 | 2048 |
+| 1 段目（`base_jsquad`） | Qwen3.5-0.8B | JSQuAD の学習用から 1000 問を選び、資料は正解の段落＋別の記事の段落 4 件 | 950 | 2 | 1e-4 | 2048 |
 | A | Qwen3.5-0.8B | JEMHopQA の構成型から作った「質問 → 1 つ目の小問」 | 264 | 2 | 1e-4 | 2048 |
 | B | 1 段目 | JEMHopQA の 1 段目の事実：小問＋検索の上位 7 件 → 答え・chunk_id | 129 | 2 | 1e-4 | 6144 |
 | C | Qwen3.5-0.8B | JEMHopQA の構成型から作った「質問＋橋渡し → 2 つ目の小問」 | 339 | 2 | 1e-4 | 2048 |
